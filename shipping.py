@@ -19,6 +19,11 @@ def transit_days(distance_km, express=False):
     return max(1, math.ceil(distance_km / speed))
 
 
+def total_wait_days(distance_km, express=False):
+    """Days from placing an order to the customer's door (distance in km)."""
+    return 2 + transit_days(distance_km, express)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Days in transit for a parcel.")
     parser.add_argument("--km", type=float, default=500.0, help="distance, in km")
